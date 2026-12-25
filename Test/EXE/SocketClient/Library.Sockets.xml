@@ -1,0 +1,107 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Library.Sockets</name>
+    </assembly>
+    <members>
+        <member name="P:Library.Sockets.ASocketClient.ConnectTimeout">
+            <summary>
+            Connect()가 기다리는 시간(ms).
+            시간이 지나 Connect()가 false를 돌려준 뒤에도 연결 시도는 계속되므로, 나중에 IsConnected가 true가 될 수 있다.
+            </summary>
+        </member>
+        <member name="P:Library.Sockets.ASocketClient.KeepAliveTime">
+            <summary>
+            이 시간(ms) 동안 통신이 없으면 상대가 살아 있는지 확인하고, 약 10초 동안 응답이 없으면 연결을 끊는다.
+            0(기본값)이면 확인하지 않는다. 다음 연결부터 적용된다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.ASocketClient.StartConnect(System.Func{System.Net.Sockets.Socket})">
+            <summary>
+            연결을 시작한다. 이미 연결되었거나 다른 연결 시도가 진행 중이면 null을 돌려준다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClient.Receive(System.Byte[]@,System.String,System.Boolean)">
+            <summary>
+            Internal Receive
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClient.ReceiveFrom(System.Byte[]@,System.String,System.Boolean)">
+            <summary>
+            Internal ReceiveFrom
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClient.Send(System.Byte[],System.String,System.Boolean)">
+            <summary>
+            Internal Send
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClient.SendTo(System.Byte[],System.String,System.Boolean)">
+            <summary>
+            Internal SendTo
+            </summary>
+        </member>
+        <member name="T:Library.Sockets.SocketClientAsync">
+            <summary>
+            수신만 이벤트로 처리하는 TCP 클라이언트. Connect()와 Send()는 끝날 때까지 호출한 스레드에서 기다린다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClientAsync.StartReceive(System.IAsyncResult)">
+            <summary>
+            연결을 마치고 수신을 시작한다. 기다리는 동안 Disconnect()로 닫은 소켓이면 false를 돌려준다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClientAsync.Send(System.Byte[],System.String,System.Boolean)">
+            <summary>
+            Internal Send
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketClientAsync.DisconnectCurrent(System.Net.Sockets.Socket)">
+            <summary>
+            이전 소켓의 늦은 콜백이 새로 연결한 소켓을 닫지 않도록, 현재 소켓일 때만 끊는다.
+            </summary>
+        </member>
+        <member name="T:Library.Sockets.SocketServer.ReceiveContext">
+            <summary>
+            처리 중인 수신 이벤트. 처리하는 동안에는 이벤트로 받은 번호가 항상 그 클라이언트를 가리킨다.
+            </summary>
+        </member>
+        <member name="P:Library.Sockets.SocketServer.KeepAliveTime">
+            <summary>
+            이 시간(ms) 동안 통신이 없으면 상대가 살아 있는지 확인하고, 약 10초 동안 응답이 없으면 연결을 끊는다.
+            0(기본값)이면 확인하지 않는다. 다음 연결부터 적용된다.
+            </summary>
+        </member>
+        <member name="P:Library.Sockets.SocketServer.IsConnected">
+            <summary>
+            접속한 클라이언트가 하나라도 있으면 true이다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketServer.Disconnect(System.Int32)">
+            <summary>
+            클라이언트 하나를 끊는다.
+            clientIndex는 접속한 순서(0부터)이다. 고정된 번호가 아니라, 앞 번호의 클라이언트가 끊기면 당겨진다.
+            수신 이벤트를 처리하는 동안에는 이벤트로 받은 번호가 항상 그 클라이언트를 가리킨다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketServer.Send(System.Int32,System.Byte[],System.String,System.Boolean)">
+            <summary>
+            Internal Send
+            clientIndex는 접속한 순서(0부터)이다. 고정된 번호가 아니라, 앞 번호의 클라이언트가 끊기면 당겨진다.
+            수신 이벤트를 처리하는 동안에는 이벤트로 받은 번호가 항상 그 클라이언트를 가리킨다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketServer.Send(System.Int32,System.String,System.String,System.Boolean)">
+            <summary>
+            클라이언트 하나에 보낸다.
+            clientIndex는 접속한 순서(0부터)이다. 고정된 번호가 아니라, 앞 번호의 클라이언트가 끊기면 당겨진다.
+            수신 이벤트를 처리하는 동안에는 이벤트로 받은 번호가 항상 그 클라이언트를 가리킨다.
+            </summary>
+        </member>
+        <member name="M:Library.Sockets.SocketServer.GetReceivingClient(System.Int32)">
+            <summary>
+            이벤트를 처리하는 중에 그 이벤트의 번호를 사용했으면 해당 클라이언트를, 아니면 null을 돌려준다.
+            </summary>
+        </member>
+    </members>
+</doc>

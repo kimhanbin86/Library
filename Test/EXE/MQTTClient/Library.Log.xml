@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Library.Log</name>
+    </assembly>
+    <members>
+        <member name="M:Library.Log.Log.Dispose">
+            <summary>
+            남은 로그를 모두 쓰고 로그를 끝낸다(최대 5초). 프로그램을 종료할 때 한 번만 호출한다.
+            호출한 뒤에 남긴 로그는 파일에 저장되지 않는다.
+            </summary>
+        </member>
+    </members>
+</doc>
