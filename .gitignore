@@ -91,6 +91,8 @@ StyleCopReport.xml
 *.tmp_proj
 *_wpftmp.csproj
 *.log
+# Library.Log is a project folder, not a log file
+!Library.Log/
 *.vspscc
 *.vssscc
 .builds
